@@ -54,6 +54,7 @@ export const courseAPI = {
   updateCourse: (courseId, data) => api.put(`/courses/${courseId}`, data),
   deleteCourse: (courseId) => api.delete(`/courses/${courseId}`),
   publishCourse: (courseId) => api.post(`/courses/${courseId}/publish`),
+  unpublishCourse: (courseId) => api.post(`/courses/${courseId}/unpublish`),
   getCoursesByInstructor: (instructorId) => api.get(`/courses/instructor/${instructorId}`),
 };
 
@@ -77,12 +78,16 @@ export const enrollmentAPI = {
 export const moduleAPI = {
   getModulesByCourse: (courseId) => api.get(`/modules/courses/${courseId}`),
   createModule: (courseId, data) => api.post(`/modules/courses/${courseId}`, data),
+  updateModule: (moduleId, data) => api.put(`/modules/${moduleId}`, data),
+  deleteModule: (moduleId) => api.delete(`/modules/${moduleId}`),
 };
 
 // Lesson API
 export const lessonAPI = {
   getLessonsByModule: (moduleId) => api.get(`/lessons/modules/${moduleId}`),
   createLesson: (moduleId, data) => api.post(`/lessons/modules/${moduleId}`, data),
+  updateLesson: (lessonId, data) => api.put(`/lessons/${lessonId}`, data),
+  deleteLesson: (lessonId) => api.delete(`/lessons/${lessonId}`),
 };
 
 // Quiz API
@@ -90,6 +95,32 @@ export const quizAPI = {
   getQuizzesByCourse: (courseId) => api.get(`/quizzes/courses/${courseId}`),
   getQuizzesByModule: (moduleId) => api.get(`/quizzes/modules/${moduleId}`),
   createQuiz: (data) => api.post('/quizzes', data),
+  updateQuiz: (quizId, data) => api.put(`/quizzes/${quizId}`, data),
+  deleteQuiz: (quizId) => api.delete(`/quizzes/${quizId}`),
+};
+
+// Question API
+export const questionAPI = {
+  createQuestion: (data) => api.post('/questions', data),
+  updateQuestion: (questionId, data) => api.put(`/questions/${questionId}`, data),
+  deleteQuestion: (questionId) => api.delete(`/questions/${questionId}`),
+  getQuestionById: (questionId) => api.get(`/questions/${questionId}`),
+  getQuestionsByQuiz: (quizId) => api.get(`/questions/quizzes/${quizId}`),
+};
+
+// Quiz Attempt API
+export const quizAttemptAPI = {
+  startQuizAttempt: (quizId) => api.post(`/quiz-attempts/start/${quizId}`),
+  submitQuizAttempt: (attemptId, data) => api.post(`/quiz-attempts/${attemptId}/submit`, data),
+  getQuizAttemptById: (attemptId) => api.get(`/quiz-attempts/${attemptId}`),
+  getStudentQuizAttempts: (quizId) => api.get(`/quiz-attempts/quizzes/${quizId}`),
+};
+
+// Lesson Progress API
+export const lessonProgressAPI = {
+  updateProgress: (lessonId, data) => api.post(`/progress/lessons/${lessonId}`, data),
+  getCourseProgress: (courseId) => api.get(`/progress/courses/${courseId}`),
+  getLessonProgress: (lessonId) => api.get(`/progress/lessons/${lessonId}`),
 };
 
 export default api;
