@@ -68,7 +68,7 @@ function AppContent() {
       <footer className="bg-dark text-white py-3 mt-5 small">
         <div className="container d-flex flex-wrap justify-content-between align-items-center gap-2">
           <div>
-            © 2026 AI Learning Platform — Production Quality College Project Architecture
+            © 2025 AI Learning Platform 
           </div>
           <div className="d-flex align-items-center gap-3">
             <span>
